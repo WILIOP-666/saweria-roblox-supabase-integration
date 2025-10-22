@@ -34,6 +34,63 @@ export type Database = {
     }
     public: {
         Tables: {
+            donations: {
+                Row: {
+                    id: string
+                    donor_name: string
+                    amount: number
+                    message: string | null
+                    timestamp: string
+                    processed: boolean
+                    created_at: string
+                }
+                Insert: {
+                    id?: string
+                    donor_name: string
+                    amount: number
+                    message?: string | null
+                    timestamp?: string
+                    processed?: boolean
+                    created_at?: string
+                }
+                Update: {
+                    id?: string
+                    donor_name?: string
+                    amount?: number
+                    message?: string | null
+                    timestamp?: string
+                    processed?: boolean
+                    created_at?: string
+                }
+                Relationships: []
+            }
+            leaderboard: {
+                Row: {
+                    id: string
+                    donor_name: string
+                    total_amount: number
+                    donation_count: number
+                    last_donation: string | null
+                    created_at: string
+                }
+                Insert: {
+                    id?: string
+                    donor_name: string
+                    total_amount?: number
+                    donation_count?: number
+                    last_donation?: string | null
+                    created_at?: string
+                }
+                Update: {
+                    id?: string
+                    donor_name?: string
+                    total_amount?: number
+                    donation_count?: number
+                    last_donation?: string | null
+                    created_at?: string
+                }
+                Relationships: []
+            }
             customers: {
                 Row: {
                     id: string
@@ -196,7 +253,16 @@ export type Database = {
             }
         }
         Views: {
-            [_ in never]: never
+            leaderboard_view: {
+                Row: {
+                    donor_name: string
+                    total_amount: number
+                    donation_count: number
+                    last_donation: string | null
+                    rank: number
+                }
+                Relationships: []
+            }
         }
         Functions: {
             requesting_user_id: {
